@@ -1,0 +1,43 @@
+﻿@model IEnumerable<nvd_231230745_de01.Models.NvdComputer>
+
+@{
+    ViewData["Title"] = "Danh sách máy tính";
+    Layout = "_nvdLayout";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a asp-action="NvdCreate" class="btn btn-primary">Thêm mới</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Tên máy</th>
+            <th>Giá</th>
+            <th>Hình ảnh</th>
+            <th>Trạng thái</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NvdComId</td>
+                <td>@item.NvdComName</td>
+                <td>@item.NvdComPrice</td>
+                <td><img src="@item.NvdComImage" width="100" /></td>
+                <td>@(item.NvdComStatus ? "Còn hàng" : "Hết hàng")</td>
+                <td>
+                    <a asp-action="NvdDetails" asp-route-id="@item.NvdComId">Xem</a> |
+                    <a asp-action="NvdEdit" asp-route-id="@item.NvdComId">Sửa</a> |
+                    <a asp-action="NvdDelete" asp-route-id="@item.NvdComId">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
